@@ -1,0 +1,540 @@
+{
+ "toolkit": "SARVAM",
+ "name": "Sarvam AI",
+ "category": "artificial intelligence",
+ "description": "Indian-language AI from Sarvam: translate, transcribe, speak, chat and read documents in up to 22 Indian languages and English.",
+ "auth": {
+  "scheme": "API_KEY",
+  "header": "api-subscription-key",
+  "where": "https://indus.sarvam.ai/key-management"
+ },
+ "drafted_by": "sarvam-105b",
+ "spec_date": "2026-12-29",
+ "tools": [
+  {
+   "slug": "SARVAM_DETECT_LANGUAGE",
+   "name": "SARVAM Detect Language",
+   "description": "This tool identifies the language (e.g., en-IN, hi-IN) and script (e.g., Latin, Devanagari) of the input text, supporting multiple languages. Use when you need to determine the language and script of a piece of text for downstream processing or routing. It is NOT for translating, transcribing audio, or generating speech.",
+   "approval": "auto",
+   "fixed": {},
+   "endpoint": "POST /text-lid",
+   "params": {
+    "input": {
+     "description": "The text input for language and script identification. Max Input Limit is 1000 characters",
+     "type": "string",
+     "required": true
+    }
+   },
+   "handled": {},
+   "tags": {
+    "read_only": true,
+    "destructive": false,
+    "paid": true
+   },
+   "cost": "₹0.35 per 1,000 characters"
+  },
+  {
+   "slug": "SARVAM_TRANSLATE_TEXT",
+   "name": "Translate Text",
+   "description": "Translates short text such as strings, chat messages, and snippets from one language to another while preserving meaning. Use when you need to convert user-provided text into a different language using the supported language codes. Ask the user first before translating content that may be sensitive, personal, or subject to approval. This tool is NOT for translating entire documents, files, or bulk content; use the Document Translation API for whole files like PDFs, Word, Excel, PowerPoint, or HTML.",
+   "approval": "ask",
+   "fixed": {},
+   "endpoint": "POST /translate",
+   "params": {
+    "input": {
+     "description": "The text you want to translate is the input text that will be processed by the translation model.",
+     "type": "string",
+     "required": true,
+     "maxLength": 2000
+    },
+    "source_language_code": {
+     "description": "Source language code for translation input.",
+     "type": "string",
+     "required": false,
+     "enum": [
+      "auto",
+      "bn-IN",
+      "en-IN",
+      "gu-IN",
+      "hi-IN",
+      "kn-IN",
+      "ml-IN",
+      "mr-IN",
+      "od-IN",
+      "pa-IN",
+      "ta-IN",
+      "te-IN",
+      "as-IN",
+      "brx-IN",
+      "doi-IN",
+      "kok-IN",
+      "ks-IN",
+      "mai-IN",
+      "mni-IN",
+      "ne-IN",
+      "sa-IN",
+      "sat-IN",
+      "sd-IN",
+      "ur-IN"
+     ],
+     "default": "auto"
+    },
+    "target_language_code": {
+     "description": "The language code of the translated text. This specifies the target language for translation.",
+     "type": "string",
+     "required": false,
+     "enum": [
+      "bn-IN",
+      "en-IN",
+      "gu-IN",
+      "hi-IN",
+      "kn-IN",
+      "ml-IN",
+      "mr-IN",
+      "od-IN",
+      "pa-IN",
+      "ta-IN",
+      "te-IN",
+      "as-IN",
+      "brx-IN",
+      "doi-IN",
+      "kok-IN",
+      "ks-IN",
+      "mai-IN",
+      "mni-IN",
+      "ne-IN",
+      "sa-IN",
+      "sat-IN",
+      "sd-IN",
+      "ur-IN"
+     ],
+     "default": "en-IN"
+    }
+   },
+   "handled": {
+    "model": "Picked from the languages, tone and length."
+   },
+   "tags": {
+    "read_only": false,
+    "destructive": false,
+    "paid": true
+   },
+   "cost": "₹2 per 1,000 characters"
+  },
+  {
+   "slug": "SARVAM_TRANSLITERATE_TEXT",
+   "name": "SARVAM_TRANSLITERATE_TEXT",
+   "description": "...",
+   "approval": "ask",
+   "fixed": {},
+   "endpoint": "POST /transliterate",
+   "params": {
+    "input": {
+     "description": "...",
+     "type": "string",
+     "required": true,
+     "maxLength": 1000
+    },
+    "source_language_code": {
+     "description": "...",
+     "type": "string",
+     "required": true,
+     "enum": [
+      "auto",
+      "bn-IN",
+      "en-IN",
+      "gu-IN",
+      "hi-IN",
+      "kn-IN",
+      "ml-IN",
+      "mr-IN",
+      "od-IN",
+      "pa-IN",
+      "ta-IN",
+      "te-IN"
+     ]
+    },
+    "target_language_code": {
+     "description": "...",
+     "type": "string",
+     "required": true,
+     "enum": [
+      "bn-IN",
+      "en-IN",
+      "gu-IN",
+      "hi-IN",
+      "kn-IN",
+      "ml-IN",
+      "mr-IN",
+      "od-IN",
+      "pa-IN",
+      "ta-IN",
+      "te-IN"
+     ]
+    }
+   },
+   "handled": {},
+   "tags": {
+    "read_only": true,
+    "destructive": false,
+    "paid": true
+   },
+   "cost": "₹2 per 1,000 characters"
+  },
+  {
+   "slug": "SARVAM_TRANSCRIBE_AUDIO",
+   "name": "Transcribe Audio",
+   "description": "Transcribes an audio file of up to 30 seconds to text, in Indian languages and English. Use when you need to convert speech from an audio file into written text. Ask the user first. This is not for real-time streaming transcription or for audio longer than 30 seconds; use the Batch API for longer files.",
+   "approval": "ask",
+   "fixed": {
+    "model": "saaras:v4"
+   },
+   "endpoint": "POST /speech-to-text",
+   "params": {
+    "file_path": {
+     "description": "Path to an audio file of up to 30 seconds.",
+     "maps_to": "file",
+     "type": "string",
+     "required": true
+    }
+   },
+   "handled": {
+    "file": "Uploaded from file_path."
+   },
+   "tags": {
+    "read_only": true,
+    "destructive": false,
+    "paid": true
+   },
+   "cost": "₹0.49 per minute"
+  },
+  {
+   "slug": "SARVAM_GENERATE_SPEECH",
+   "name": "Generate Speech",
+   "description": "Converts text into spoken audio using the Bulbul text-to-speech engine. Use when you need to synthesize voice output from written content, such as reading messages aloud, generating audio for notifications, or creating voiceovers. Use when the text is up to 2,500 characters and you need to specify a language code from the supported BCP-47 list. It is NOT for transcribing audio, translating text, or detecting language. Ask the user first.",
+   "approval": "ask",
+   "fixed": {
+    "model": "bulbul:v4-flash"
+   },
+   "endpoint": "POST /text-to-speech",
+   "params": {
+    "text": {
+     "description": "The text to convert into speech, up to 2,500 characters. Code-mixed text (English and Indic languages) is supported. Write Indic words in their native script for the best quality.",
+     "type": "string",
+     "required": true
+    },
+    "language_code": {
+     "description": "The language of the text, as a BCP-47 code. Both models accept all 11 codes. The language also guides the text normalization applied before synthesis.",
+     "type": "string",
+     "required": true,
+     "enum": [
+      "bn-IN",
+      "en-IN",
+      "gu-IN",
+      "hi-IN",
+      "kn-IN",
+      "ml-IN",
+      "mr-IN",
+      "od-IN",
+      "pa-IN",
+      "ta-IN",
+      "te-IN"
+     ]
+    }
+   },
+   "handled": {},
+   "tags": {
+    "read_only": false,
+    "destructive": false,
+    "paid": true
+   },
+   "cost": "₹2 per 1,000 characters",
+   "output": "file"
+  },
+  {
+   "slug": "SARVAM_ASK_MODEL",
+   "name": "Ask Model",
+   "description": "Sends a chat completion request to a specified model and returns the model's response. Use when you need to generate text, answer questions, or perform reasoning tasks. Ask the user first before calling this tool. This is NOT for streaming responses, listing available models, or handling audio/document jobs.",
+   "approval": "ask",
+   "fixed": {
+    "model": "sarvam-105b-conversations"
+   },
+   "endpoint": "POST /v2/chat/completions",
+   "params": {
+    "prompt": {
+     "description": "The question or instruction to send to the model.",
+     "maps_to": "messages",
+     "type": "string",
+     "required": true
+    },
+    "system": {
+     "description": "Optional role or rules for the model.",
+     "maps_to": "messages",
+     "type": "string",
+     "required": false
+    },
+    "temperature": {
+     "description": "Sampling temperature from 0 to 2. Higher values increase variation; lower values focus the output.",
+     "type": "number",
+     "required": false,
+     "default": 1,
+     "minimum": 0,
+     "maximum": 2
+    },
+    "top_p": {
+     "description": "Nucleus sampling greater than 0 and at most 1. On glm5.3, top_p: 0 is rejected.",
+     "type": "number",
+     "required": false,
+     "default": 0.95,
+     "maximum": 1
+    },
+    "max_tokens": {
+     "description": "Maximum tokens to generate in the completion, including reasoning tokens on reasoning models. Default 2048.",
+     "type": "integer",
+     "required": false,
+     "default": 2048,
+     "minimum": 1
+    },
+    "n": {
+     "description": "Number of chat completion choices. Only 1 is supported; values above 1 return 400.",
+     "type": "integer",
+     "required": false,
+     "default": 1,
+     "minimum": 1,
+     "maximum": 1
+    },
+    "stream": {
+     "description": "Optional. Default false — omit or false for one JSON response. If true, the response is streamed as server-sent events.",
+     "type": "boolean",
+     "required": false,
+     "default": false
+    },
+    "extra_body": {
+     "description": "Additional model-specific options merged into the request. Must not duplicate a top-level field.",
+     "type": "object",
+     "required": false,
+     "default": {}
+    }
+   },
+   "handled": {
+    "messages": "Built from system and prompt."
+   },
+   "tags": {
+    "read_only": false,
+    "destructive": false,
+    "paid": true
+   },
+   "cost": "₹10 in and ₹25 out per million tokens (introductory price)"
+  },
+  {
+   "slug": "SARVAM_LIST_MODELS",
+   "name": "List Available Models",
+   "description": "Retrieves the list of model IDs supported by the V2 Chat Completion API. Use when you need to discover which models are available for generating chat completions. Use when the agent needs to select a specific model for a downstream task. This tool is NOT for generating responses or invoking a chat completion directly.",
+   "approval": "auto",
+   "fixed": {},
+   "endpoint": "GET /v2/models",
+   "params": {},
+   "handled": {},
+   "tags": {
+    "read_only": true,
+    "destructive": false,
+    "paid": false
+   },
+   "cost": "Free"
+  },
+  {
+   "slug": "SARVAM_START_DOCUMENT_READ",
+   "name": "Start Document Read",
+   "description": "Start a Parse job to read a whole document and return its text with layout, reading order and tables preserved, as HTML, Markdown or JSON. Use when the agent needs to extract structured text from a scanned or digital document. Ask the user first. This is NOT for transcribing audio, generating speech, or translating text. After starting the job, use SARVAM_CHECK_DOCUMENT_JOB to check the job.",
+   "approval": "ask",
+   "fixed": {
+    "model": "sarvam-vision-v1"
+   },
+   "next": "SARVAM_CHECK_DOCUMENT_JOB",
+   "endpoint": "POST /doc-ai/v1/job/parse",
+   "params": {
+    "file_path": {
+     "description": "Path to a document. Use this or source_url, not both.",
+     "maps_to": "file",
+     "type": "string",
+     "required": false
+    }
+   },
+   "handled": {
+    "file": "Uploaded from file_path."
+   },
+   "tags": {
+    "read_only": false,
+    "destructive": false,
+    "paid": true
+   },
+   "cost": "₹0.50 per page"
+  },
+  {
+   "slug": "SARVAM_CHECK_DOCUMENT_JOB",
+   "name": "Check Document Job",
+   "description": "Poll a document processing job to retrieve its current status and page-level usage details. Use when you need to monitor a job started with Parse, Extract, Split, or Classify and want to know if it has finished or is still in progress. Use when the user asks for the status of a previously submitted job. It is NOT for retrieving final results or downloading files; those are only available after the job reaches a terminal status and must be fetched separately.",
+   "approval": "auto",
+   "fixed": {},
+   "endpoint": "GET /doc-ai/v1/job/{job_id}/status",
+   "params": {
+    "job_id": {
+     "description": "The unique identifier of the job",
+     "type": "string",
+     "required": true
+    }
+   },
+   "handled": {},
+   "tags": {
+    "read_only": true,
+    "destructive": false,
+    "paid": false
+   },
+   "cost": "Free"
+  },
+  {
+   "slug": "SARVAM_GET_DOCUMENT_TEXT",
+   "name": "Get Document Text",
+   "description": "Retrieves the final output of a completed document processing job such as Parse, Extract, Classify, or Split. Use when you need the text, layout blocks, extracted fields, segmentation, or classification results for a finished job. It is NOT for checking whether a job is still running or for starting a new processing job.",
+   "approval": "auto",
+   "fixed": {},
+   "endpoint": "GET /doc-ai/v1/job/{job_id}/results",
+   "params": {
+    "job_id": {
+     "description": "The unique identifier of the job.",
+     "type": "string",
+     "required": true
+    },
+    "format": {
+     "description": "Output format of the results. If you omit format, the results are returned as structured JSON: for Parse, the text blocks with layout and bounding boxes; for Extract, the extracted fields with confidence and sources. Use md, html, or zip on a Parse job to get the output ZIP (md and html must match the job's output_format). Use csv or xlsx on an Extract job submitted with that output_format to get the file itself, or zip on an Extract job whose output_format is json.",
+     "type": "string",
+     "required": false,
+     "enum": [
+      "md",
+      "html",
+      "json",
+      "zip",
+      "csv",
+      "xlsx"
+     ],
+     "default": "json"
+    },
+    "include": {
+     "description": "Extra detail to add to the JSON results. details adds inspected pages, provenance and boundary details to Split and Classify results; Parse and Extract ignore it. words adds each word's box to Parse results: every word on pages read from the PDF's own text layer (digital_text=true), and on scanned pages only where word boxes are enabled for your organization. boxes is accepted on Extract jobs, whose results already include each value's box. sources adds how each block was read to Parse.",
+     "type": "string",
+     "required": false,
+     "enum": [
+      "details",
+      "words",
+      "boxes",
+      "sources"
+     ]
+    },
+    "limit": {
+     "description": "Split and Classify only. How many segments (or page decisions) to return, 1–500. Default 100. Use with cursor to fetch the rest.",
+     "type": "integer",
+     "required": false,
+     "default": 100,
+     "minimum": 1,
+     "maximum": 500
+    },
+    "cursor": {
+     "description": "Split and Classify only. The pagination.next_cursor value from the previous page. Fetch the next page while pagination.has_more is true.",
+     "type": "string",
+     "required": false
+    },
+    "result_revision": {
+     "description": "Split and Classify only. A specific result revision; omit it for the latest.",
+     "type": "integer",
+     "required": false,
+     "minimum": 1
+    },
+    "run_id": {
+     "description": "Split and Classify only. The rerun to return results for; omit it for the latest. Keep it the same while you follow cursor.",
+     "type": "string",
+     "required": false
+    }
+   },
+   "handled": {},
+   "tags": {
+    "read_only": true,
+    "destructive": false,
+    "paid": false
+   },
+   "cost": "Free"
+  }
+ ],
+ "rounds": {
+  "SARVAM_DETECT_LANGUAGE": [
+   []
+  ],
+  "SARVAM_TRANSLATE_TEXT": [
+   []
+  ],
+  "SARVAM_TRANSLITERATE_TEXT": [
+   [
+    "description",
+    "when-to-use",
+    "invented-input",
+    "missing-input",
+    "missing-input",
+    "missing-input",
+    "approval-not-said"
+   ],
+   [
+    "description",
+    "when-to-use",
+    "approval-not-said"
+   ],
+   [
+    "description",
+    "when-to-use",
+    "missing-input",
+    "missing-input",
+    "missing-input",
+    "approval-not-said"
+   ]
+  ],
+  "SARVAM_TRANSCRIBE_AUDIO": [
+   [
+    "setting-twice",
+    "approval-not-said"
+   ],
+   []
+  ],
+  "SARVAM_GENERATE_SPEECH": [
+   []
+  ],
+  "SARVAM_ASK_MODEL": [
+   [
+    "setting-twice",
+    "too-many-inputs"
+   ],
+   [
+    "stream-input"
+   ],
+   [
+    "setting-twice",
+    "stream-input"
+   ]
+  ],
+  "SARVAM_LIST_MODELS": [
+   [
+    "invented-input"
+   ],
+   []
+  ],
+  "SARVAM_START_DOCUMENT_READ": [
+   [
+    "setting-twice"
+   ],
+   []
+  ],
+  "SARVAM_CHECK_DOCUMENT_JOB": [
+   []
+  ],
+  "SARVAM_GET_DOCUMENT_TEXT": [
+   []
+  ]
+ }
+}

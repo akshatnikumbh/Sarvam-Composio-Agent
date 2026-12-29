@@ -11,7 +11,11 @@ This is an independent project. It is not affiliated with Composio or Sarvam. It
 - **Some failures were ours.** The agent asked for prices it had never given the model, so seven tools could not pass. It now supplies prices, and keeps the best attempt instead of the last.
 - **A person changed half the tools.** The main change became a rule: anything that costs money asks first, except language detection. See `DECISIONS.md`.
 
-The tools in this project were drafted by Claude. Sarvam's model has not been run again since the agent was fixed.
+- **After the fixes, Sarvam's model did much better.** Under the same stricter checks, its first draft has 0 of 10 tools clean and its second has 8 of 10. It was one run of each. Part of the gain comes from the agent now supplying prices and the approval rule. See `evidence/sarvam_second_draft.json`.
+- **Checks do not replace a reader.** Two of its tools still failed; one had "..." as its description. Even a tool that passed was wrong in places: `evidence/one_tool_three_attempts.json` says the tool cannot translate speech, but the API can.
+- **A person can stop the AI.** In `evidence/demo_refused.md`, the AI picks its own tools, the user refuses the speech step, and no audio is made. The AI also wrote the Tamil reply itself instead of calling the translate tool, so approval covers tool calls, not what the AI writes.
+
+The tools in this project were drafted by Claude.
 
 ## See it work
 
@@ -80,7 +84,7 @@ session = composio.create(user_id="me", experimental={"local_toolkits": [make_to
 
 - Automated tests cover the checks, inputs, errors, MCP server and Composio registration against a stand-in server: `pip install pytest` then `python -m pytest`.
 - The first draft in `toolkit/words.json` was written by Claude. `onboard.py draft` repeats that step with Sarvam's model.
-- The live run came just before transcription was made to ask first. The call to Sarvam did not change.
+- The 16-test live run came just before transcription was made to ask first. After that change, 14 of 14 tests passed again (`evidence/live_results_after_changes.json`). That run did not include the document tools.
 - The document reader was tried on one short English PDF.
 - A Composio session with a real Composio key has not been tried.
 

@@ -1,0 +1,161 @@
+{
+ "kind": "sarvam-live-results",
+ "ran_at": "2026-12-29T16:41:03+00:00",
+ "passed": 14,
+ "total": 14,
+ "tests": [
+  {
+   "test": "A wrong key gives a clear message",
+   "tool": "SARVAM_DETECT_LANGUAGE",
+   "passed": true,
+   "seconds": 0.81,
+   "input": {
+    "input": "hello"
+   },
+   "result": "{\"ok\": false, \"status\": 403, \"error\": \"Invalid or missing authentication credentials\", \"what_to_do\": \"The Sarvam API key is missing or wrong, or the account lacks access. Ask the user to reconnect.\", \"retry\": false}"
+  },
+  {
+   "test": "The chat model we use is still offered",
+   "tool": "SARVAM_LIST_MODELS",
+   "passed": true,
+   "seconds": 1.02,
+   "input": {},
+   "result": "{\"ok\": true, \"data\": {\"object\": \"list\", \"data\": [{\"id\": \"glm5.3-flash\", \"object\": \"model\", \"created\": 1787640194, \"owned_by\": \"open-source\", \"supports_image_input\": true, \"supports_video_input\": false, \"supports_audio_input\": false, \"supports_tools\": true, \"context_length\": 1048576, \"type\": \"chat\", \"display_name\": \"GLM 5.3 Flash\", \"beta\": false, \"access\": \"standard\", \"status\": \"ga\", \"access_label\": \"Serverless\", \"author\": \"zai-org\", \"model_card_url\": \"https://huggingface.co/zai-org/GLM-5.3-Flash"
+  },
+  {
+   "test": "Does nothing without approval",
+   "tool": "SARVAM_TRANSLATE_TEXT",
+   "passed": true,
+   "seconds": 0.0,
+   "input": {
+    "input": "Hello",
+    "source_language_code": "en-IN",
+    "target_language_code": "hi-IN"
+   },
+   "result": "{\"ok\": false, \"status\": \"approval_needed\", \"error\": \"This needs the user's approval, so it did not run.\", \"what_to_do\": \"Ask the user first.\", \"retry\": false, \"question\": \"Allow 'Translate text' to run?\\nCost: ₹2 per 1,000 characters.\\nText (5 characters): Hello\\nInto: hi-IN\"}"
+  },
+  {
+   "test": "Translates Hindi to English by default",
+   "tool": "SARVAM_TRANSLATE_TEXT",
+   "passed": true,
+   "seconds": 2.53,
+   "input": {
+    "input": "मेरा ऑर्डर कब आएगा?"
+   },
+   "result": "{\"ok\": true, \"data\": {\"request_id\": \"removed\", \"translated_text\": \"When will my order arrive?\", \"source_language_code\": \"hi-IN\", \"model_used\": \"mayura:v1\"}}"
+  },
+  {
+   "test": "Asks which language if the text is already English",
+   "tool": "SARVAM_TRANSLATE_TEXT",
+   "passed": true,
+   "seconds": 1.21,
+   "input": {
+    "input": "Your order will arrive tomorrow."
+   },
+   "result": "{\"ok\": false, \"status\": null, \"error\": \"This text is already in English. Nothing was translated.\", \"what_to_do\": \"Ask the user whether they want it in another language, and which one.\", \"retry\": false}"
+  },
+  {
+   "test": "Detects Hindi",
+   "tool": "SARVAM_DETECT_LANGUAGE",
+   "passed": true,
+   "seconds": 1.28,
+   "input": {
+    "input": "मेरा ऑर्डर कब आएगा?"
+   },
+   "result": "{\"ok\": true, \"data\": {\"request_id\": \"removed\", \"language_code\": \"hi-IN\", \"script_code\": \"Deva\"}}"
+  },
+  {
+   "test": "Translates English to Hindi",
+   "tool": "SARVAM_TRANSLATE_TEXT",
+   "passed": true,
+   "seconds": 1.29,
+   "input": {
+    "input": "Your order will arrive tomorrow.",
+    "source_language_code": "en-IN",
+    "target_language_code": "hi-IN"
+   },
+   "result": "{\"ok\": true, \"data\": {\"request_id\": \"removed\", \"translated_text\": \"आपका ऑर्डर कल आ जाएगा।\", \"source_language_code\": \"en-IN\", \"model_used\": \"mayura:v1\"}}"
+  },
+  {
+   "test": "Switches model for Assamese",
+   "tool": "SARVAM_TRANSLATE_TEXT",
+   "passed": true,
+   "seconds": 1.26,
+   "input": {
+    "input": "Your order will arrive tomorrow.",
+    "source_language_code": "en-IN",
+    "target_language_code": "as-IN"
+   },
+   "result": "{\"ok\": true, \"data\": {\"request_id\": \"removed\", \"translated_text\": \"আপোনাৰ অৰ্ডাৰটো কাইলৈ আহিব।\", \"source_language_code\": \"en-IN\", \"model_used\": \"sarvam-translate:v1\"}}"
+  },
+  {
+   "test": "Odia works with the code od-IN",
+   "tool": "SARVAM_TRANSLATE_TEXT",
+   "passed": true,
+   "seconds": 1.24,
+   "input": {
+    "input": "Thank you.",
+    "source_language_code": "en-IN",
+    "target_language_code": "od-IN"
+   },
+   "result": "{\"ok\": true, \"data\": {\"request_id\": \"removed\", \"translated_text\": \"ଧନ୍ୟବାଦ।\", \"source_language_code\": \"en-IN\", \"model_used\": \"mayura:v1\"}}"
+  },
+  {
+   "test": "Explains a combination Sarvam cannot do",
+   "tool": "SARVAM_TRANSLATE_TEXT",
+   "passed": true,
+   "seconds": 0.0,
+   "input": {
+    "input": "Hello",
+    "source_language_code": "auto",
+    "target_language_code": "as-IN"
+   },
+   "result": "{\"ok\": false, \"status\": null, \"error\": \"Sarvam cannot combine language as-IN with automatic language detection.\", \"what_to_do\": \"Set source_language_code, use formal tone and leave out output_script, or split the text into parts of up to 1,000 characters.\", \"retry\": false}"
+  },
+  {
+   "test": "Writes Hindi in English letters",
+   "tool": "SARVAM_TRANSLITERATE_TEXT",
+   "passed": true,
+   "seconds": 1.22,
+   "input": {
+    "input": "नमस्ते",
+    "source_language_code": "hi-IN",
+    "target_language_code": "en-IN"
+   },
+   "result": "{\"ok\": true, \"data\": {\"request_id\": \"removed\", \"transliterated_text\": \"Namaste\", \"source_language_code\": \"hi-IN\"}}"
+  },
+  {
+   "test": "Saves speech as a file",
+   "tool": "SARVAM_GENERATE_SPEECH",
+   "passed": true,
+   "seconds": 1.67,
+   "input": {
+    "text": "नमस्ते, आपका ऑर्डर कल आएगा।",
+    "language_code": "hi-IN"
+   },
+   "result": "{\"ok\": true, \"data\": {\"files\": [\"results/speech_1798562459_7f635d.wav\"], \"request_id\": \"removed\"}}"
+  },
+  {
+   "test": "Hears back what it just said",
+   "tool": "SARVAM_TRANSCRIBE_AUDIO",
+   "passed": true,
+   "seconds": 1.53,
+   "input": {
+    "file_path": "results/speech_1798562459_7f635d.wav",
+    "language_code": "hi-IN"
+   },
+   "result": "{\"ok\": true, \"data\": {\"language_code\": \"hi-IN\", \"request_id\": \"removed\", \"transcript\": \"नमस्ते, आपका ऑर्डर कल आएगा।\"}}"
+  },
+  {
+   "test": "Answers a question in Hindi",
+   "tool": "SARVAM_ASK_MODEL",
+   "passed": true,
+   "seconds": 1.93,
+   "input": {
+    "prompt": "भारत की राजधानी क्या है? एक शब्द में उत्तर दें।",
+    "reasoning_effort": "low"
+   },
+   "result": "{\"ok\": true, \"data\": {\"answer\": \"\\nदिल्ली\", \"finish_reason\": \"stop\", \"usage\": {\"prompt_tokens\": 22, \"completion_tokens\": 481, \"total_tokens\": 503, \"prompt_tokens_details\": {\"cached_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 477}}}}"
+  }
+ ]
+}

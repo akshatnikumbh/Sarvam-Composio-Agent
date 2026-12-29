@@ -40,7 +40,7 @@ header{padding-bottom:20px}header p{margin-top:12px}
 .bar i{display:grid;place-items:center;font-style:normal;font-weight:700}.b1{background:#e4002b;color:#fff}.b2{background:#ffb3bf;color:#0b0b0b}.traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:26px 48px;margin-top:36px}.traps h3{margin-bottom:6px}
 </style>
 <div class="dark"><section><h2>The first AI draft looked fine. It was not.</h2>
-<p style="margin-top:12px">Sarvam's own model drafted all ten tools. Three passed the original checks, and all three contained a model setting that does not exist. The checks were too weak, so they were made stricter. Fourteen of its 32 problems are not its fault: it was never given prices, and the approval rule came later. The straight copy is only a floor to compare against, not how Composio builds toolkits.</p>
+<p style="margin-top:12px">Sarvam's own model drafted all ten tools. Three passed the original checks, and all three contained a model setting that does not exist. The checks were too weak, so they were made stricter. Fourteen of its 32 problems are not its fault: it was never given prices, and the approval rule came later. With both fixed, it was run again and got 8 of 10 tools past the stricter checks. The straight copy is only a floor to compare against, not how Composio builds toolkits.</p>
 <div class="cmp" id="cmp"></div>
 <div class="traps">
 <div><h3>Two models, two rule sets</h3><p>Sarvam's translator with casual tones covers 11 languages. The other covers 23 but is formal only. The tool picks one, and explains requests that neither can do.</p></div>
@@ -99,7 +99,7 @@ $('tool').onclick=e=>{const id=e.target.id;if(id==='ok'||id==='no')set(id);
     navigator.clipboard.writeText(text).then(()=>$('said').textContent='Copied',()=>$('said').textContent='Copying is blocked here')}};
 $('tool').oninput=e=>{if(e.target.id==='note'){S.v[D.tools[S.at].slug].n=e.target.value;save()}};
 const bar=(name,t)=>{const n=t.block+t.warn,most=D.before.block+D.before.warn;return `<div class="row"><b><span>${name}</span><span>${n} ${n===1?'problem':'problems'}, ${t.clean_tools} of ${t.tools} tools clean</span></b><div class="bar">${n?`<i class="b1" style="width:${t.block/most*100}%">${t.block} blocking</i><i class="b2" style="width:${t.warn/most*100}%">${t.warn} to look at</i>`:''}</div></div>`};
-$('cmp').innerHTML=bar('Straight copy of the API',D.before)+bar('Sarvam model, first try',D.sarvam)+bar('Final, drafted by Claude',D.after);
+$('cmp').innerHTML=bar('Straight copy of the API',D.before)+bar('Sarvam model, first try',D.sarvam)+bar('Sarvam model, after the agent was fixed',D.sarvam2)+bar('Final, drafted by Claude',D.after);
 const kinds=['build','later','ask','skip'],n=k=>D.plan.filter(p=>p.decision===k).length,fill={build:'background:#e4002b;color:#fff',later:'background:var(--line)',ask:'background:var(--ink);color:var(--on)',skip:'background:var(--fill)'};
 $('split').innerHTML=kinds.map(k=>`<span style="width:${n(k)/D.plan.length*100}%;${fill[k]}">${n(k)}</span>`).join('');
 function plan(){$('filters').innerHTML=kinds.map(k=>`<button data-k="${k}" class="${S.filter===k?'on':''}" aria-pressed="${S.filter===k}">${NAMES[k]} ${n(k)}</button>`).join('');
@@ -108,7 +108,7 @@ $('filters').onclick=e=>{const k=e.target.dataset.k;if(k){S.filter=k;save();plan
 function results(){
   $('livenow').textContent=live?`${live.passed} of ${live.total} live tests passed`:'Changed since the last live test';$('livenow').className=live&&live.passed===live.total?'':'red';
   $('livetitle').textContent=live?`${live.passed} of ${live.total} live tests passed`:'This version needs a fresh live test';
-  $('livetext').textContent=live?`Run on Sarvam's real API on ${new Date(live.ran_at).toLocaleString()}. Request IDs are removed. After this run, transcription was also made to ask first. The call itself did not change.`:"The version before review passed 13 of 13 tests on Sarvam's real API on 29 December 2026. Four tools have changed since. Run the test again and load the results file here.";
+  $('livetext').textContent=live?`Run on Sarvam's real API on ${new Date(live.ran_at).toLocaleString()}. Request IDs are removed. After this run, transcription was also made to ask first, and 14 of 14 tests passed again, without the document tools.`:"The version before review passed 13 of 13 tests on Sarvam's real API on 29 December 2026. Four tools have changed since. Run the test again and load the results file here.";
   $('tests').innerHTML=live?live.tests.map(t=>`<li><b><span>${esc(t.test)}</span><span class="${t.passed?'':'red'}">${t.passed?'Passed':'Failed'}, ${esc(t.seconds)} s</span></b><code>${esc(t.result)}</code></li>`).join(''):''}
 $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('fileerr').textContent='';try{const j=JSON.parse(await f.text());if(j.kind!=='sarvam-live-results'||!Array.isArray(j.tests))throw 0;live=j;results()}catch{$('fileerr').textContent='That is not a results file. Choose live.json from the results folder.'}};
 if(!D.tools[S.at])S.at=0;if(!NAMES[S.filter])S.filter='ask';

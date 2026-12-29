@@ -1,0 +1,55 @@
+{
+ "toolkit": "SARVAM",
+ "name": "Sarvam AI",
+ "category": "artificial intelligence",
+ "description": "Indian-language AI from Sarvam: translate, transcribe, speak, chat and read documents in up to 22 Indian languages and English.",
+ "auth": {
+  "scheme": "API_KEY",
+  "header": "api-subscription-key",
+  "where": "https://indus.sarvam.ai/key-management"
+ },
+ "drafted_by": "sarvam-105b",
+ "spec_date": "2026-12-29",
+ "tools": [
+  {
+   "slug": "SARVAM_TRANSCRIBE_AUDIO",
+   "name": "SARVAM_TRANSCRIBE_AUDIO",
+   "description": "Transcribes an audio file of up to 30 seconds to text in Indian languages and English. Use when you need to convert speech from an uploaded audio file into written text. Ask the user first before calling this tool. This tool is NOT for translating speech to English, generating speech, or processing audio longer than 30 seconds via the REST API.",
+   "approval": "ask",
+   "fixed": {
+    "model": "saaras:v4"
+   },
+   "endpoint": "POST /speech-to-text",
+   "params": {
+    "file_path": {
+     "description": "Path to the audio file to transcribe.",
+     "maps_to": "file",
+     "type": "string",
+     "required": true
+    }
+   },
+   "handled": {
+    "file": "Uploaded from file_path."
+   },
+   "tags": {
+    "read_only": false,
+    "destructive": false,
+    "paid": true
+   },
+   "cost": "₹0.49 per minute"
+  }
+ ],
+ "rounds": {
+  "SARVAM_TRANSCRIBE_AUDIO": [
+   [
+    "setting-twice"
+   ],
+   [
+    "old-input",
+    "setting-twice",
+    "approval-not-said"
+   ],
+   []
+  ]
+ }
+}
