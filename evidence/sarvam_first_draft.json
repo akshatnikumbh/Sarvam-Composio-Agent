@@ -1,0 +1,865 @@
+{
+ "toolkit": "SARVAM",
+ "name": "Sarvam AI",
+ "category": "artificial intelligence",
+ "description": "Indian-language AI from Sarvam: translate, transcribe, speak, chat and read documents in up to 22 Indian languages and English.",
+ "auth": {
+  "scheme": "API_KEY",
+  "header": "api-subscription-key",
+  "where": "https://indus.sarvam.ai/key-management"
+ },
+ "drafted_by": "sarvam-105b",
+ "spec_date": "2026-12-29",
+ "tools": [
+  {
+   "slug": "SARVAM_DETECT_LANGUAGE",
+   "name": "Detect Language",
+   "description": "Detects the language and script of the provided text, returning codes like en-IN and Devanagari. Use when you need to identify the language before routing or translating content. It is NOT for transcribing audio or generating speech. Call SARVAM_TRANSLATE_TEXT next to proceed with translation.",
+   "tags": {
+    "read_only": false,
+    "destructive": false,
+    "paid": false
+   },
+   "approval": "auto",
+   "fixed": {
+    "model": "sarvam-1"
+   },
+   "next": "SARVAM_TRANSLATE_TEXT",
+   "endpoint": "POST /text-lid",
+   "params": {
+    "input": {
+     "description": "The text input for language and script identification. Max Input Limit is 1000 characters",
+     "type": "string",
+     "required": true
+    }
+   },
+   "handled": {}
+  },
+  {
+   "slug": "SARVAM_TRANSLATE_TEXT",
+   "name": "Translate Text",
+   "description": "Translates short text such as strings, chat messages, and snippets from one language to another while preserving meaning. Use when you need to translate a brief piece of text between supported languages. It is NOT for translating entire files or documents; use the Document Translation API for whole files like PDFs or Word docs.",
+   "tags": {
+    "read_only": false,
+    "destructive": false,
+    "paid": true
+   },
+   "approval": "auto",
+   "fixed": {
+    "model": "sarvam-translate:v1"
+   },
+   "endpoint": "POST /translate",
+   "params": {
+    "input": {
+     "description": "The text you want to translate is the input text that will be processed by the translation model.",
+     "type": "string",
+     "required": true,
+     "maxLength": 2000
+    },
+    "source_language_cost": {
+     "description": "The source language code for translation input."
+    },
+    "target_language_code": {
+     "description": "The language code of the translated text.",
+     "type": "string",
+     "required": true,
+     "enum": [
+      "bn-IN",
+      "en-IN",
+      "gu-IN",
+      "hi-IN",
+      "kn-IN",
+      "ml-IN",
+      "mr-IN",
+      "od-IN",
+      "pa-IN",
+      "ta-IN",
+      "te-IN",
+      "as-IN",
+      "brx-IN",
+      "doi-IN",
+      "kok-IN",
+      "ks-IN",
+      "mai-IN",
+      "mni-IN",
+      "ne-IN",
+      "sa-IN",
+      "sat-IN",
+      "sd-IN",
+      "ur-IN"
+     ]
+    },
+    "speaker_gender": {
+     "description": "Please specify the gender of the speaker for better translations.",
+     "type": "string",
+     "required": false,
+     "enum": [
+      "Male",
+      "Female"
+     ]
+    },
+    "mode": {
+     "description": "Specifies the tone or style of the translation.",
+     "type": "string",
+     "required": false,
+     "enum": [
+      "formal",
+      "modern-colloquial",
+      "classic-colloquial",
+      "code-mixed"
+     ]
+    },
+    "output_script": {
+     "description": "This is an optional parameter which controls the transliteration style applied to the output text.",
+     "type": "string",
+     "required": false,
+     "enum": [
+      "roman",
+      "fully-native",
+      "spoken-form-in-native"
+     ]
+    },
+    "numerals_format": {
+     "description": "numerals_format is an optional parameter with two options (supported for both mayura:v1 and sarvam-translate:v1): international (default) uses regular numerals (0-9), native uses language-specific native numerals.",
+     "type": "string",
+     "required": false,
+     "enum": [
+      "international",
+      "native"
+     ]
+    }
+   },
+   "handled": {
+    "model": "Picked from the languages, tone and length."
+   }
+  },
+  {
+   "slug": "SARVAM_TRANSLITERATE_TEXT",
+   "name": "Transliterate Text",
+   "description": "Converts text from one script to another while preserving pronunciation. Use when you need to represent words phonetically across different writing systems, such as converting Hindi text to English letters or English text to Devanagari. It is NOT for translating the meaning of the text or converting between spoken languages.",
+   "tags": {
+    "read_only": false,
+    "destructive": false,
+    "paid": true
+   },
+   "approval": "auto",
+   "fixed": {
+    "model": "sarvam-105b"
+   },
+   "endpoint": "POST /transliterate",
+   "params": {
+    "input": {
+     "description": "The text you want to transliterate.",
+     "type": "string",
+     "required": true,
+     "maxLength": 1000
+    },
+    "source_language_code": {
+     "description": "The language code of the input text. This specifies the source language for transliteration.",
+     "type": "string",
+     "required": true,
+     "enum": [
+      "auto",
+      "bn-IN",
+      "en-IN",
+      "gu-IN",
+      "hi-IN",
+      "kn-IN",
+      "ml-IN",
+      "mr-IN",
+      "od-IN",
+      "pa-IN",
+      "ta-IN",
+      "te-IN"
+     ]
+    },
+    "target_language_code": {
+     "description": "The language code of the transliteration text. This specifies the target language for transliteration.",
+     "type": "string",
+     "required": true,
+     "enum": [
+      "bn-IN",
+      "en-IN",
+      "gu-IN",
+      "hi-IN",
+      "kn-IN",
+      "ml-IN",
+      "mr-IN",
+      "od-IN",
+      "pa-IN",
+      "ta-IN",
+      "te-IN"
+     ]
+    },
+    "numerals_format": {
+     "description": "Optional parameter to choose between international numerals (0-9) or native numerals.",
+     "type": "string",
+     "required": false,
+     "enum": [
+      "international",
+      "native"
+     ]
+    },
+    "spoken_form": {
+     "description": "Optional parameter to convert text into a natural spoken form.",
+     "type": "boolean",
+     "required": false,
+     "default": false
+    },
+    "spoken_form_numerals_language": {
+     "description": "Optional parameter to specify the language for spoken form numerals.",
+     "type": "string",
+     "required": false,
+     "enum": [
+      "english",
+      "native"
+     ]
+    }
+   },
+   "handled": {}
+  },
+  {
+   "slug": "SARVAM_TRANSCRIBE_AUDIO",
+   "name": "Transcribe Audio",
+   "description": "Transcribes an audio file of up to 30 seconds to text in Indian languages and English. Use when you need to convert spoken audio into written text, such as for meeting notes or voice commands. It is NOT for translating speech to another language or for handling audio longer than 30 seconds. Call SARVAM_DETECT_LANGUAGE first if the language is unknown, then call this tool, and after that call SARVAM_CHECK_DOCUMENT_JOB to verify the job.",
+   "tags": {
+    "read_only": true,
+    "destructive": false,
+    "paid": true
+   },
+   "approval": "auto",
+   "fixed": {
+    "model": "saaras:v4"
+   },
+   "next": "SARVAM_CHECK_DOCUMENT_JOB",
+   "endpoint": "POST /speech-to-text",
+   "params": {
+    "model": {
+     "description": "Specifies the model to use for speech-to-text conversion.",
+     "type": "string",
+     "required": false,
+     "enum": [
+      "saaras:v3",
+      "saaras:v4"
+     ]
+    },
+    "mode": {
+     "description": "Mode of operation.",
+     "type": "string",
+     "required": false,
+     "enum": [
+      "transcribe",
+      "translate",
+      "verbatim",
+      "translit",
+      "codemix"
+     ],
+     "default": "transcribe"
+    },
+    "language_code": {
+     "description": "Specifies the language of the input audio in BCP-47 format.",
+     "type": "string",
+     "required": false,
+     "enum": [
+      "unknown",
+      "hi-IN",
+      "bn-IN",
+      "kn-IN",
+      "ml-IN",
+      "mr-IN",
+      "od-IN",
+      "pa-IN",
+      "ta-IN",
+      "te-IN",
+      "en-IN",
+      "gu-IN",
+      "as-IN",
+      "ur-IN",
+      "ne-IN",
+      "kok-IN",
+      "ks-IN",
+      "sd-IN",
+      "sa-IN",
+      "sat-IN",
+      "mni-IN",
+      "brx-IN",
+      "mai-IN",
+      "doi-IN"
+     ]
+    },
+    "with_timestamps": {
+     "description": "Returns segment-level timestamps in the older timestamps format.",
+     "type": "boolean",
+     "required": false,
+     "default": false
+    },
+    "timestamp_granularity": {
+     "description": "Adds timestamps to the response as a list of {text, start, end} objects.",
+     "type": "string",
+     "required": false,
+     "enum": [
+      "segment",
+      "word"
+     ]
+    },
+    "input_audio_codec": {
+     "description": "Input Audio codec/format of the input file.",
+     "type": "string",
+     "required": false,
+     "enum": [
+      "wav",
+      "x-wav",
+      "wave",
+      "mp3",
+      "mpeg",
+      "mpeg3",
+      "x-mp3",
+      "x-mpeg-3",
+      "aac",
+      "x-aac",
+      "aiff",
+      "x-aiff",
+      "ogg",
+      "opus",
+      "flac",
+      "x-flac",
+      "mp4",
+      "x-m4a",
+      "amr",
+      "x-ms-wma",
+      "webm",
+      "pcm_s16le",
+      "pcm_l16",
+      "pcm_raw"
+     ]
+    },
+    "keyterms": {
+     "description": "List of up to 50 domain-specific terms to bias recognition.",
+     "type": "array",
+     "required": false
+    },
+    "file_path": {
+     "description": "Path to an audio file of up to 30 seconds.",
+     "maps_to": "file",
+     "type": "string",
+     "required": true
+    }
+   },
+   "handled": {
+    "file": "Uploaded from file_path."
+   }
+  },
+  {
+   "slug": "SARVAM_GENERATE_SPEECH",
+   "name": "Generate Speech",
+   "description": "Convert text into spoken audio. Use when you need to produce voice output from text, such as for announcements, narration, or interactive responses. It is NOT for transcribing audio or translating text. Call SARVAM_GET_DOCUMENT_TEXT afterwards to retrieve the audio if needed.",
+   "tags": {
+    "read_only": false,
+    "destructive": false,
+    "paid": true
+   },
+   "approval": "auto",
+   "fixed": {
+    "model": "bulbul:v4-flash"
+   },
+   "next": "SARVAM_GET_DOCUMENT_TEXT",
+   "endpoint": "POST /text-to-speech",
+   "params": {
+    "text": {
+     "description": "The text to convert into speech, up to 2,500 characters. Code-mixed text (English and Indic languages) is supported. Write Indic words in their native script for the best quality.",
+     "type": "string",
+     "required": true
+    },
+    "language_code": {
+     "description": "The language of the text, as a BCP-47 code. Both models accept all 11 codes. The language also guides the text normalization applied before synthesis.",
+     "type": "string",
+     "required": true,
+     "enum": [
+      "bn-IN",
+      "en-IN",
+      "gu-IN",
+      "hi-IN",
+      "kn-IN",
+      "ml-IN",
+      "mr-IN",
+      "od-IN",
+      "pa-IN",
+      "ta-IN",
+      "te-IN"
+     ]
+    },
+    "speaker": {
+     "description": "The voice to use. Speaker names are case-sensitive and lowercase, and must match the chosen model.",
+     "type": "string",
+     "required": false
+    },
+    "model": {
+     "description": "The model to use. `bulbul:v4-flash` is the latest model, recommended for new integrations. `bulbul:v3` is the API default when `model` is omitted.",
+     "type": "string",
+     "required": false,
+     "enum": [
+      "bulbul:v3",
+      "bulbul:v4-flash"
+     ]
+    }
+   },
+   "handled": {},
+   "output": "file"
+  },
+  {
+   "slug": "SARVAM_ASK_MODEL",
+   "name": "SARVAM_ASK_MODEL",
+   "description": "Sends a chat completion request to a specified model and returns the model's response. Use when you need to generate text, answer questions, or perform reasoning tasks. It is NOT for transcribing audio, translating text, detecting language, or reading documents. Call SARVAM_LIST_MODELS first if you do not know which model to use.",
+   "tags": {
+    "read_only": false,
+    "destructive": false,
+    "paid": true
+   },
+   "approval": "auto",
+   "fixed": {
+    "model": "sarvam-105b-conversations"
+   },
+   "endpoint": "POST /v2/chat/completions",
+   "params": {
+    "x-session-affinity": {
+     "description": "Optional session ID for a multi-turn conversation to reuse cached prompt context and lower latency. Use a new value per conversation.",
+     "type": "string",
+     "required": false
+    },
+    "model": {
+     "description": "Model ID to use for the chat completion. Choose from the available models.",
+     "type": "string",
+     "required": true,
+     "enum": [
+      "sarvam-105b",
+      "sarvam-105b-conversations",
+      "glm5.3",
+      "glm5.3-flash",
+      "gemma4",
+      "deepseekv4.1-flash-1017",
+      "deepseekv4.1-flash-1017-interactive",
+      "deepseekv4.1-flash-1214",
+      "deepseekv4-pro",
+      "kimi-k3.1-pro",
+      "qwen38-27b"
+     ]
+    },
+    "prompt": {
+     "description": "The user's question or instruction to send to the model.",
+     "maps_to": "messages",
+     "type": "string",
+     "required": true
+    },
+    "system": {
+     "description": "Optional role or rules to guide the model's behavior.",
+     "maps_to": "messages",
+     "type": "string",
+     "required": false
+    },
+    "temperature": {
+     "description": "Sampling temperature from 0 to 2. Higher values increase variation; lower values focus the output.",
+     "type": "number",
+     "required": false,
+     "default": 1,
+     "minimum": 0,
+     "maximum": 2
+    },
+    "top_p": {
+     "description": "Nucleus sampling parameter greater than 0 and at most 1. On glm5.3, top_p: 0 is rejected.",
+     "type": "number",
+     "required": false,
+     "default": 0.95,
+     "maximum": 1
+    },
+    "max_tokens": {
+     "description": "Maximum tokens to generate, including reasoning tokens on reasoning models. Default 2048.",
+     "type": "integer",
+     "required": false,
+     "default": 2048,
+     "minimum": 1
+    },
+    "tools": {
+     "description": "A list of tools the model may call. Currently only functions are supported.",
+     "type": "array",
+     "required": false
+    },
+    "tool_choice": {
+     "description": "Controls tool calling: auto, none, required, or a named function object.",
+     "type": "string",
+     "required": false,
+     "enum": [
+      "none",
+      "auto",
+      "required"
+     ]
+    },
+    "response_format": {
+     "description": "An object specifying the output format, such as json_schema or json_object.",
+     "type": "object",
+     "required": false
+    },
+    "extra_body": {
+     "description": "Additional model-specific options merged into the request. Must not duplicate a top-level field.",
+     "type": "object",
+     "required": false,
+     "default": {}
+    },
+    "parallel_tool_calls": {
+     "description": "If false, limits a turn to a single tool call on every model.",
+     "type": "boolean",
+     "required": false
+    },
+    "stream": {
+     "description": "If true, returns a streamed response as server-sent events ending with a [DONE] line.",
+     "type": "boolean",
+     "required": false,
+     "default": false
+    },
+    "stream_options": {
+     "description": "Only valid with stream: true. Use {\"include_usage\": true} to receive token usage in the final SSE chunk.",
+     "type": "object",
+     "required": false
+    },
+    "logprobs": {
+     "description": "If true, return log probabilities for output tokens (use with top_logprobs). Supported on select models.",
+     "type": "boolean",
+     "required": false
+    },
+    "top_logprobs": {
+     "description": "How many top token log probabilities to return at each position. Takes effect only when logprobs is true.",
+     "type": "integer",
+     "required": false
+    },
+    "frequency_penalty": {
+     "description": "Number between -2.0 and 2.0. Positive values penalize new tokens based on existing frequency.",
+     "type": "number",
+     "required": false,
+     "default": 0,
+     "minimum": -2,
+     "maximum": 2
+    },
+    "presence_penalty": {
+     "description": "Number between -2.0 and 2.0. Positive values penalize new tokens based on whether they appear in the text so far.",
+     "type": "number",
+     "required": false,
+     "default": 0,
+     "minimum": -2,
+     "maximum": 2
+    },
+    "n": {
+     "description": "Number of chat completion choices. Only 1 is supported; values above 1 return 400.",
+     "type": "integer",
+     "required": false,
+     "default": 1,
+     "minimum": 1,
+     "maximum": 1
+    },
+    "seed": {
+     "description": "Optional integer seed for OpenAI SDK compatibility.",
+     "type": "integer",
+     "required": false,
+     "minimum": -9223372036854776000,
+     "maximum": 9223372036854776000
+    },
+    "stop": {
+     "description": "Optional stop sequences.",
+     "type": "string",
+     "required": false
+    }
+   },
+   "handled": {
+    "messages": "Built from system and prompt."
+   }
+  },
+  {
+   "slug": "SARVAM_LIST_MODELS",
+   "name": "List Models",
+   "description": "Retrieves the full catalog of model identifiers supported by the V2 Chat Completion API, including their capabilities and version tags. Use when you need to know which models are available to invoke for chat or reasoning tasks. Use when the user asks to compare models, pick a specific one, or check if a model exists. This is NOT for generating responses, translating text, or performing any direct inference; it only returns metadata.",
+   "tags": {
+    "read_only": true,
+    "destructive": false,
+    "paid": false
+   },
+   "approval": "auto",
+   "fixed": {
+    "model": "sarvam-105b"
+   },
+   "endpoint": "GET /v2/models",
+   "params": {},
+   "handled": {}
+  },
+  {
+   "slug": "SARVAM_START_DOCUMENT_READ",
+   "name": "Start Document Read",
+   "description": "Creates and starts a Parse job that reads a whole document and returns its text with layout, reading order and tables preserved, as HTML, Markdown or JSON. Use when you need to extract structured content from a document. Use when the document is available as a file path, upload IDs, or a source URL. It is NOT for checking job status or retrieving results. After starting the job, call SARVAM_CHECK_DOCUMENT_JOB to poll until completion, then fetch results with SARVAM_GET_DOCUMENT_TEXT.",
+   "tags": {
+    "read_only": false,
+    "destructive": false,
+    "paid": true
+   },
+   "approval": "auto",
+   "fixed": {
+    "model": "sarvam-vision-v1"
+   },
+   "next": "SARVAM_CHECK_DOCUMENT_JOB",
+   "endpoint": "POST /doc-ai/v1/job/parse",
+   "params": {
+    "file_path": {
+     "description": "Path to a document. Use this or source_url, not both.",
+     "maps_to": "file",
+     "type": "string",
+     "required": false
+    },
+    "language": {
+     "description": "Language of the document in BCP-47 format (e.g. `hi-IN`, `en-IN`). Defaults to `indic` (Indic OCR). For English documents, send `en-IN`. Always pass the document's language for best accuracy. Sarvam Vision supports 22 Indian languages plus English; see the [Sarvam Vision model page](/api/api-guides-tutorials/models/sarvam-vision) for the full list.",
+     "type": "string",
+     "required": false,
+     "default": "indic"
+    },
+    "output_format": {
+     "description": "Output format of the parsed document: `html` (default), `md` for Markdown, or `json`. Use `md`, not `markdown`; `markdown` returns `400`.",
+     "type": "string",
+     "required": false,
+     "enum": [
+      "html",
+      "md",
+      "json"
+     ],
+     "default": "html"
+    },
+    "content_type": {
+     "description": "The kind of text in the document: `printed`, `handwritten`, or `mixed`. Any other value returns `400`.",
+     "type": "string",
+     "required": false,
+     "enum": [
+      "printed",
+      "handwritten",
+      "mixed"
+     ],
+     "default": "printed"
+    },
+    "model": {
+     "description": "Model to use. Leave it out to use the default, `sarvam-vision-v1`. Other values, including `sarvam-vision`, return `400 MODEL_INVALID`.",
+     "type": "string",
+     "required": false,
+     "default": "sarvam-vision-v1"
+    },
+    "source_url": {
+     "description": "An `https` URL to fetch the document from, instead of `file` or `upload_ids`. Over HTTP, repeat the field for several documents (up to 10 per job); the SDKs send one URL. The file is downloaded once while the request is handled, so the URL only needs to work until the request returns. Errors: `400 SOURCE_URL_INVALID`, `400 SOURCE_URL_FORBIDDEN` (not a public address), `413 FILE_TOO_LARGE`, `502 SOURCE_URL_UNREACHABLE`.",
+     "type": "string",
+     "required": false
+    },
+    "upload_ids": {
+     "description": "Comma-separated upload IDs returned by `POST /doc-ai/v1/job/upload`. Send exactly one of `file`, `upload_ids` and `source_url`.",
+     "type": "string",
+     "required": false
+    },
+    "Idempotency-Key": {
+     "description": "Retry the same submission without creating another job. The same key with the same request returns the original job; the same key with a changed request returns `409 IDEMPOTENCY_KEY_REUSED`.",
+     "type": "string",
+     "required": false
+    }
+   },
+   "handled": {
+    "file": "Uploaded from file_path."
+   }
+  },
+  {
+   "slug": "SARVAM_CHECK_DOCUMENT_JOB",
+   "name": "Check Document Job Status",
+   "description": "Poll a document processing job to retrieve its current status and page-level usage details. Use when you need to monitor a job started with Parse, Extract, Split, or Classify and determine whether it has reached a terminal status such as completed, partially_completed, failed, or rejected. This is NOT for starting new jobs or retrieving final results before the job reaches a terminal status.",
+   "tags": {
+    "read_only": true,
+    "destructive": false,
+    "paid": false
+   },
+   "approval": "auto",
+   "fixed": {
+    "model": "sarvam-105b-v2"
+   },
+   "endpoint": "GET /doc-ai/v1/job/{job_id}/status",
+   "params": {
+    "job_id": {
+     "description": "The unique identifier of the job",
+     "type": "string",
+     "required": true
+    }
+   },
+   "handled": {}
+  },
+  {
+   "slug": "SARVAM_GET_DOCUMENT_TEXT",
+   "name": "Get Document Text",
+   "description": "Retrieves the final text output from a completed document processing job, including layout-aware blocks for Parse jobs or extracted fields with confidence scores for Extract jobs. Use when you have a finished job_id and need its results. It is NOT for starting new jobs or checking job status.",
+   "tags": {
+    "read_only": true,
+    "destructive": false,
+    "paid": true
+   },
+   "approval": "auto",
+   "fixed": {
+    "model": "sarvam-105b"
+   },
+   "endpoint": "GET /doc-ai/v1/job/{job_id}/results",
+   "params": {
+    "job_id": {
+     "description": "The unique identifier of the job.",
+     "type": "string",
+     "required": true
+    },
+    "format": {
+     "description": "Output format of the results. If you omit format, the results are returned as structured JSON: for Parse, the text blocks with layout and bounding boxes; for Extract, the extracted fields with confidence and sources. Use md, html, or zip on a Parse job to get the output ZIP (md and html must match the job's output_format). Use csv or xlsx on an Extract job submitted with that output_format to get the file itself, or zip on an Extract job whose output_cost is json.",
+     "type": "string",
+     "required": false,
+     "enum": [
+      "md",
+      "html",
+      "json",
+      "zip",
+      "csv",
+      "xlsx"
+     ],
+     "default": "json"
+    },
+    "include": {
+     "description": "Extra detail to add to the JSON results. details adds inspected pages, provenance and boundary details to Split and Classify results; Parse and Extract ignore it. words adds each word's box to Parse results: every word on pages read from the PDF's own text layer (digital_text=true), and on scanned pages only where word boxes are enabled for your organization. boxes is accepted on Extract jobs, whose results already include each value's box. sources adds how each block was read to Parse",
+     "type": "string",
+     "required": false,
+     "enum": [
+      "details",
+      "words",
+      "boxes",
+      "sources"
+     ]
+    },
+    "limit": {
+     "description": "Split and Classify only. How many segments (or page decisions) to return, 1–500. Default 100. Use with cursor to fetch the rest.",
+     "type": "integer",
+     "required": false,
+     "default": 100,
+     "minimum": 1,
+     "maximum": 500
+    },
+    "cursor": {
+     "description": "Split and Classify only. The pagination.next_cursor value from the previous page. Fetch the next page while pagination.has_more is true.",
+     "type": "string",
+     "required": false
+    },
+    "result_revision": {
+     "description": "Split and Classify only. A specific result revision; omit it for the lastest.",
+     "type": "integer",
+     "required": false,
+     "minimum": 1
+    },
+    "run_id": {
+     "description": "Split and Classify only. The rerun to return results for; omit it for the latest. Keep it the same while you follow cursor.",
+     "type": "string",
+     "required": false
+    }
+   },
+   "handled": {}
+  }
+ ],
+ "rounds": {
+  "SARVAM_DETECT_LANGUAGE": [
+   [
+    "wrong-safety-tag"
+   ],
+   []
+  ],
+  "SARVAM_TRANSLATE_TEXT": [
+   [
+    "cost-hidden"
+   ],
+   [
+    "cost-hidden"
+   ],
+   [
+    "invented-input",
+    "missing-input",
+    "cost-hidden"
+   ]
+  ],
+  "SARVAM_TRANSLITERATE_TEXT": [
+   [
+    "cost-hidden"
+   ],
+   [
+    "cost-hidden"
+   ],
+   [
+    "cost-hidden"
+   ]
+  ],
+  "SARVAM_TRANSCRIBE_AUDIO": [
+   [
+    "old-input",
+    "wrong-safety-tag",
+    "cost-hidden"
+   ],
+   [
+    "old-input",
+    "cost-hidden"
+   ],
+   [
+    "old-input",
+    "wrong-safety-tag",
+    "cost-hidden"
+   ]
+  ],
+  "SARVAM_GENERATE_SPEECH": [
+   [
+    "cost-hidden"
+   ],
+   [
+    "cost-hidden"
+   ],
+   [
+    "cost-hidden"
+   ]
+  ],
+  "SARVAM_ASK_MODEL": [
+   [
+    "stream-input",
+    "cost-hidden"
+   ],
+   [
+    "stream-input",
+    "cost-hidden"
+   ],
+   [
+    "stream-input",
+    "cost-hidden"
+   ]
+  ],
+  "SARVAM_LIST_MODELS": [
+   []
+  ],
+  "SARVAM_START_DOCUMENT_READ": [
+   [
+    "cost-hidden"
+   ],
+   [
+    "dead-end",
+    "cost-hidden"
+   ],
+   [
+    "cost-hidden"
+   ]
+  ],
+  "SARVAM_CHECK_DOCUMENT_JOB": [
+   []
+  ],
+  "SARVAM_GET_DOCUMENT_TEXT": [
+   [
+    "cost-hidden"
+   ],
+   [
+    "cost-hidden"
+   ],
+   [
+    "cost-hidden"
+   ]
+  ]
+ }
+}

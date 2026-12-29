@@ -1,0 +1,191 @@
+{
+ "toolkit": "SARVAM",
+ "name": "Sarvam AI",
+ "category": "artificial intelligence",
+ "description": "Indian-language AI from Sarvam: translate, transcribe, speak, chat and read documents in up to 22 Indian languages and English.",
+ "auth": {
+  "scheme": "API_KEY",
+  "header": "api-subscription-key",
+  "where": "https://indus.sarvam.ai/key-management"
+ },
+ "drafted_by": "Claude, in the build session",
+ "spec_date": "2026-12-29",
+ "tools": [
+  {
+   "slug": "SARVAM_DETECT_LANGUAGE",
+   "endpoint": "POST /text-lid",
+   "name": "Detect language",
+   "description": "Finds which language and script a piece of text is written in. Returns codes such as hi-IN and Deva. Use when you do not know the language before translating, transcribing or speaking. Covers English and 10 Indian languages. Not for audio: SARVAM_TRANSCRIBE_AUDIO detects spoken language itself.",
+   "params": {
+    "input": "The text to identify, up to 1,000 characters."
+   },
+   "tags": {
+    "read_only": true,
+    "destructive": false
+   },
+   "approval": "auto"
+  },
+  {
+   "slug": "SARVAM_TRANSLATE_TEXT",
+   "endpoint": "POST /translate",
+   "name": "Translate text",
+   "description": "Translates text into English by default, or between English and 22 Indian languages. Use when someone needs text or a document they can read. Ask the user first. If the text is already English, nothing is translated: ask which other language they want, if any. The right Sarvam model is picked for you. Translating into languages other than English works best when you set the source language. Not for changing the script while keeping the same words: use SARVAM_TRANSLITERATE_TEXT.",
+   "params": {
+    "input": "The text to translate, up to 2,000 characters.",
+    "source_language_code": "Language of the input, such as hi-IN. The default, 'auto', detects English and 10 major Indian languages.",
+    "target_language_code": "Language to translate into. The default is English, en-IN. Odia is od-IN.",
+    "mode": "Tone. 'formal' is the default. The others only work for English and 10 major languages.",
+    "speaker_gender": "Gender of the person speaking, which changes grammar in languages such as Hindi.",
+    "output_script": "Set to 'roman' for output in English letters. Only works for English and 10 major languages.",
+    "numerals_format": "'international' gives 0-9. 'native' gives the language's own digits."
+   },
+   "tags": {
+    "read_only": true,
+    "destructive": false
+   },
+   "approval": "ask"
+  },
+  {
+   "slug": "SARVAM_TRANSLITERATE_TEXT",
+   "endpoint": "POST /transliterate",
+   "name": "Change script",
+   "description": "Rewrites text in another script while keeping the same words and sound, so नमस्ते becomes namaste. Use when someone can speak a language but not read its script, or typed Hindi in English letters. Ask the user first. Not for changing the meaning into another language: use SARVAM_TRANSLATE_TEXT.",
+   "params": {
+    "input": "The text to rewrite, up to 1,000 characters.",
+    "source_language_code": "Language of the input, such as hi-IN, or 'auto'.",
+    "target_language_code": "Language whose script you want. en-IN gives English letters.",
+    "numerals_format": "'international' gives 0-9. 'native' gives the language's own digits.",
+    "spoken_form": "True writes numbers and times as they are spoken. No effect when the target is en-IN."
+   },
+   "tags": {
+    "read_only": true,
+    "destructive": false
+   },
+   "approval": "ask"
+  },
+  {
+   "slug": "SARVAM_TRANSCRIBE_AUDIO",
+   "endpoint": "POST /speech-to-text",
+   "name": "Transcribe audio",
+   "description": "Turns a short recording of up to 30 seconds into text, in English and 22 Indian languages. Use when someone shares a voice note or short clip. Ask the user first, because the recording is sent to Sarvam. Set mode to 'translate' to get English text directly. Not for longer recordings, which need Sarvam's batch service, and it does not label who is speaking.",
+   "params": {
+    "file_path": "Path to the audio file, such as WAV, MP3 or M4A, up to 30 seconds.",
+    "mode": "'transcribe' keeps the original language, 'translate' gives English, 'translit' gives English letters, 'codemix' keeps English words in English, 'verbatim' keeps every filler word.",
+    "language_code": "Spoken language, such as ta-IN. Use 'unknown' to detect it.",
+    "timestamp_granularity": "Add 'word' or 'segment' times. 'word' does not work with mode 'translate'."
+   },
+   "fixed": {
+    "model": "saaras:v4"
+   },
+   "tags": {
+    "read_only": true,
+    "destructive": false
+   },
+   "approval": "ask"
+  },
+  {
+   "slug": "SARVAM_GENERATE_SPEECH",
+   "endpoint": "POST /text-to-speech",
+   "name": "Generate speech",
+   "description": "Reads text aloud in English or 10 Indian languages and saves an audio file, returning its path. Use when someone wants a voice message, announcement or audio version of text. Ask the user first. Write Indian words in their own script for the best sound. Not for copying a real person's voice, which this toolkit leaves out on purpose.",
+   "params": {
+    "text": "What to say, up to 2,500 characters.",
+    "language_code": "Language of the text, such as hi-IN. Odia is od-IN.",
+    "speaker": "Voice name, such as shubh_hi_ecomm. Leave out for the default. A wrong name returns a list of voices for that language.",
+    "pace": "Speed from 0.5 to 2.0. 1.0 is the voice's normal speed.",
+    "output_audio_codec": "Audio format. The default is wav. Use mp3 for smaller files."
+   },
+   "fixed": {
+    "model": "bulbul:v4-flash"
+   },
+   "tags": {
+    "read_only": true,
+    "destructive": false
+   },
+   "approval": "ask"
+  },
+  {
+   "slug": "SARVAM_ASK_MODEL",
+   "endpoint": "POST /v2/chat/completions",
+   "name": "Ask Sarvam's model",
+   "description": "Sends a question or instruction to Sarvam's own language model and returns the answer. Use when a task needs writing or reasoning in an Indian language, such as summarising a Tamil message. Ask the user first. The model remembers nothing between calls, so include all context. Not for plain translation: SARVAM_TRANSLATE_TEXT is more direct.",
+   "params": {
+    "prompt": "The question or instruction, with all the context the model needs.",
+    "system": "Optional role or rules for the model to follow.",
+    "temperature": "0 to 2. Lower is more consistent. The default is 1.",
+    "max_tokens": "Longest answer allowed, including the model's thinking. If answers come back empty, raise this.",
+    "reasoning_effort": "How long the model thinks first. 'low' is faster and cheaper."
+   },
+   "fixed": {
+    "model": "sarvam-105b"
+   },
+   "tags": {
+    "read_only": true,
+    "destructive": false
+   },
+   "approval": "ask"
+  },
+  {
+   "slug": "SARVAM_LIST_MODELS",
+   "endpoint": "GET /v2/models",
+   "name": "List chat models",
+   "description": "Lists the chat models Sarvam offers right now, with their status and prices. Use when someone asks which models are available or whether a model still works. Takes no inputs and does not cover speech or translation models.",
+   "params": {},
+   "tags": {
+    "read_only": true,
+    "destructive": false
+   },
+   "approval": "auto"
+  },
+  {
+   "slug": "SARVAM_START_DOCUMENT_READ",
+   "endpoint": "POST /doc-ai/v1/job/parse",
+   "name": "Start reading a document",
+   "description": "Starts reading a scanned or digital document, such as a PDF, and returns a job_id straight away. Use when someone needs the text or tables from a document, including handwriting in Indian languages. The text is not in this reply: call SARVAM_CHECK_DOCUMENT_JOB until it is finished. Up to 20 pages. Charges per page and sends the file to Sarvam, so confirm first.",
+   "params": {
+    "file_path": "Path to the document. Send this or source_url, not both.",
+    "source_url": "Public https link to the document. Send this or file_path, not both.",
+    "language": "Language of the document, such as hi-IN. Always set it. Use en-IN for English, or the reading will be worse.",
+    "content_type": "'printed', 'handwritten' or 'mixed'.",
+    "digital_text": "True reads text straight from a digital PDF, without image reading. Pages that fail are still scanned."
+   },
+   "tags": {
+    "read_only": false,
+    "destructive": false
+   },
+   "approval": "ask",
+   "next": "SARVAM_CHECK_DOCUMENT_JOB",
+   "fixed": {
+    "model": "sarvam-vision-v1"
+   }
+  },
+  {
+   "slug": "SARVAM_CHECK_DOCUMENT_JOB",
+   "endpoint": "GET /doc-ai/v1/job/{job_id}/status",
+   "name": "Check a document job",
+   "description": "Checks whether a document has finished being read. Use when SARVAM_START_DOCUMENT_READ has returned a job_id. Wait 5 seconds between checks. It is finished when status is completed, partially_completed, failed or rejected. For the first two, call SARVAM_GET_DOCUMENT_TEXT.",
+   "params": {
+    "job_id": "The job_id from SARVAM_START_DOCUMENT_READ."
+   },
+   "tags": {
+    "read_only": true,
+    "destructive": false
+   },
+   "approval": "auto"
+  },
+  {
+   "slug": "SARVAM_GET_DOCUMENT_TEXT",
+   "endpoint": "GET /doc-ai/v1/job/{job_id}/results",
+   "name": "Get document text",
+   "description": "Returns the text of a document that has finished being read, page by page, with tables and reading order. Use when SARVAM_CHECK_DOCUMENT_JOB says completed or partially_completed. Calling it earlier returns an error. Large documents return a lot of text, so summarise what matters.",
+   "params": {
+    "job_id": "The job_id from SARVAM_START_DOCUMENT_READ."
+   },
+   "tags": {
+    "read_only": true,
+    "destructive": false
+   },
+   "approval": "auto"
+  }
+ ]
+}
