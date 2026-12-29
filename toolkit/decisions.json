@@ -1,0 +1,27 @@
+[
+ {
+  "slug": "SARVAM_TRANSLATE_TEXT",
+  "reason": "Should ask for permission, and auto translate all the document to English. If the document is in English, it should confirm if the translation is required in some other language.",
+  "change": "Asks first. English is now the default. If the text is already English, it translates nothing and asks which language is wanted."
+ },
+ {
+  "slug": "SARVAM_TRANSLITERATE_TEXT",
+  "reason": "Always need approval. If this is required then it must be approved.",
+  "change": "Now asks every time."
+ },
+ {
+  "slug": "SARVAM_GENERATE_SPEECH",
+  "reason": "Approval always needed if speech is required.",
+  "change": "Now asks every time."
+ },
+ {
+  "slug": "SARVAM_ASK_MODEL",
+  "reason": "If a translation is required for the agent, it should always be approved by the user.",
+  "change": "Now asks every time, for translation or anything else."
+ },
+ {
+  "slug": "SARVAM_TRANSCRIBE_AUDIO",
+  "reason": "Yes, should ask first to transcribe audio.",
+  "change": "Now asks every time. The reviewer first approved it as drafted, then agreed when Claude pointed out that a recording costs money and can be private."
+ }
+]

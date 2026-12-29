@@ -1,0 +1,12 @@
+{
+ "POST /text-lid": "₹0.35 per 1,000 characters",
+ "POST /translate": "₹2 per 1,000 characters",
+ "POST /transliterate": "₹2 per 1,000 characters",
+ "POST /speech-to-text": "₹0.49 per minute",
+ "POST /text-to-speech": "₹2 per 1,000 characters",
+ "POST /v2/chat/completions": "₹10 in and ₹25 out per million tokens (introductory price)",
+ "GET /v2/models": "Free",
+ "POST /doc-ai/v1/job/parse": "₹0.50 per page",
+ "GET /doc-ai/v1/job/{job_id}/status": "Free",
+ "GET /doc-ai/v1/job/{job_id}/results": "Free"
+}
